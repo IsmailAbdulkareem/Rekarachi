@@ -1,6 +1,8 @@
 # Setup tasks
 
-Proposed for review. Follow the [plan](plan.md) and [approved requirements](spec.md). Work in order, one approved task at a time. Record results after each task and wait for approval to continue. All implementation tasks remain open.
+Approved. Follow the [plan](plan.md) and [approved requirements](spec.md). Work in order, one approved task at a time. Record results after each task and wait for approval to continue.
+
+SET-01 completed. See [verification results](tests.md). SET-02 through SET-14 remain open.
 
 | ID | Rules | Depends on | Owner and instructions | Done when |
 | --- | --- | --- | --- | --- |

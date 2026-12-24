@@ -1,6 +1,6 @@
 # Foundation and first preview
 
-Proposed for review on `setup/project`. See the [approved specification](spec.md) and [ordered tasks](tasks.md).
+Approved on `setup/project`. See the [approved specification](spec.md) and [ordered tasks](tasks.md).
 
 ## S1 and S2 · Start the services
 
@@ -27,9 +27,9 @@ Seed three reviewed area centers and two fictional crews with stable UUIDs. Use 
 
 The storage owner maintains `backend/app/storage.py` and `backend/tests/test_storage_live.py`. Use server-only SUPABASE_URL, SUPABASE_SECRET_KEY and STORAGE_BUCKET. Check the bucket is private and confirm a harmless fixture exists with authorized access. Then use a separate anonymous client with no credentials or signature against the public object path. Require an access denial with no image bytes. A missing fixture, network error or unavailable credentials cannot establish privacy. Add no public photo endpoint.
 
-## Proposed dependencies and configuration
+## Approved dependencies and configuration
 
-Keep npm and the existing lockfile. Propose Vitest for frontend unit tests. Use Python 3.12 in a local virtual environment. Pin compatible versions in `backend/requirements.txt` and `backend/requirements-dev.txt` after approval. Runtime packages are FastAPI, Uvicorn, pydantic-settings, psycopg[binary] for PostgreSQL and HTTPX for storage. Use pytest for backend tests. Use versioned SQL directly. Defer Clerk, Gemini and map packages.
+Keep npm and the existing lockfile. Use Vitest for frontend unit tests. Use Python 3.12 in a local virtual environment. Pin compatible versions in `backend/requirements.txt` and `backend/requirements-dev.txt`. Runtime packages are FastAPI, Uvicorn, pydantic-settings, psycopg[binary] for PostgreSQL and HTTPX for storage. Use pytest for backend tests. Use versioned SQL directly. Defer Clerk, Gemini and map packages.
 
 Track placeholder-only `frontend/.env.example` and `backend/.env.example`. Update `frontend/.gitignore` to allow the template and add `backend/.gitignore` for secrets, caches and virtual environments. Keep real credentials in local or hosted settings. Only the API base URL is needed in the setup UI.
 
