@@ -24,3 +24,11 @@ Python compilation passed. The existing backend regression run passed 33 tests, 
 3. Sign in with the provisioned management account. Verify the management shell, refresh the page, and verify the session still works. Sign out and confirm that refreshing or navigating back does not reveal protected content.
 4. Repeat with a different Supabase development user. Confirm access is denied without rendering management content. Repeat from a Clerk resident and a Kabari session. Confirm the existing Clerk sign-in and account controls still work.
 5. Repeat on a narrow viewport and check focus visibility and error announcements. Use only development identities. Record results separately from the mocked suite.
+
+## MGTA-02 results
+
+Python compilation passed. The full backend suite recorded 44 passed, 14 skipped, one expected failure and nine expected fixture errors. All seven new settings checks passed. Startup still reports only field names. Health and the unavailable-database probe passed, with management settings deliberately blank for the latter.
+
+The one failure and nine fixture errors still depend on the MGTA-03 endpoint and guard. The live database cases were disabled for this run. No provider session or account was used.
+
+To start the backend locally after this change, set SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY and MANAGEMENT_SUPABASE_USER_ID in backend/.env. Use the manager's Supabase Auth UUID and keep the storage secret in SUPABASE_SECRET_KEY. The standalone database readiness command needs only DATABASE_URL.

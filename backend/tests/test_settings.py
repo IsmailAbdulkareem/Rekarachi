@@ -1,6 +1,7 @@
 """S2: validate configuration without contacting external services."""
 
 import json
+from uuid import UUID
 
 import pytest
 from pydantic import ValidationError
@@ -10,6 +11,8 @@ from setup_fixtures import (
     MANAGER_ID,
     PREVIEW_ORIGIN,
     REDACTION_MARKER,
+    SUPABASE_PROJECT,
+    SUPABASE_PUBLISHABLE_KEY,
     synthetic_environment,
 )
 
@@ -25,7 +28,10 @@ def test_valid_configuration(configured):
     from app.settings import Settings
 
     settings = Settings()
-    assert settings.management_clerk_user_id == MANAGER_ID
+    assert settings.management_supabase_user_id == UUID(MANAGER_ID)
+    assert str(settings.supabase_url).rstrip("/") == SUPABASE_PROJECT
+    assert settings.supabase_publishable_key.get_secret_value() == SUPABASE_PUBLISHABLE_KEY
+    assert SUPABASE_PUBLISHABLE_KEY not in repr(settings)
     assert settings.allowed_origins == [LOCAL_ORIGIN, PREVIEW_ORIGIN]
     assert settings.database_url.get_secret_value() == synthetic_environment()["DATABASE_URL"]
     assert REDACTION_MARKER not in repr(settings)
@@ -44,7 +50,7 @@ def test_local_file_and_environment_precedence(tmp_path, monkeypatch):
     monkeypatch.setenv("ALLOWED_ORIGINS", json.dumps([LOCAL_ORIGIN]))
     settings = Settings()
     assert settings.allowed_origins == [LOCAL_ORIGIN]
-    assert settings.management_clerk_user_id == MANAGER_ID
+    assert settings.management_supabase_user_id == UUID(MANAGER_ID)
 
 
 @pytest.mark.parametrize(

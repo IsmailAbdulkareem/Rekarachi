@@ -1,7 +1,8 @@
 """Required startup settings. Network readiness is checked separately."""
 
+from uuid import UUID
+
 from pydantic import (
-    Field,
     HttpUrl,
     Json,
     PostgresDsn,
@@ -34,8 +35,33 @@ class DatabaseSettings(BaseSettings):
 
 
 class Settings(DatabaseSettings):
-    management_clerk_user_id: str = Field(pattern=r"^user_[A-Za-z0-9]+$", repr=False)
+    management_supabase_user_id: UUID
+    supabase_url: HttpUrl
+    supabase_publishable_key: SecretStr
     allowed_origins: Json[list[str]]
+
+    @field_validator("supabase_url")
+    @classmethod
+    def validate_supabase_url(cls, url: HttpUrl) -> HttpUrl:
+        if (
+            "*" in (url.host or "")
+            or url.username is not None
+            or url.password is not None
+            or url.path not in ("", "/")
+            or url.query is not None
+            or url.fragment is not None
+        ):
+            raise ValueError("Expected the Supabase project origin")
+        if url.scheme != "https" and url.host not in ("localhost", "127.0.0.1", "[::1]"):
+            raise ValueError("Supabase project origin must use HTTPS")
+        return url
+
+    @field_validator("supabase_publishable_key")
+    @classmethod
+    def validate_supabase_publishable_key(cls, value: SecretStr) -> SecretStr:
+        if not value.get_secret_value().strip():
+            raise ValueError("Supabase publishable key is required")
+        return value
 
     @field_validator("allowed_origins")
     @classmethod

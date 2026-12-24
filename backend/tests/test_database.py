@@ -13,7 +13,7 @@ from psycopg.conninfo import conninfo_to_dict
 from pydantic import SecretStr
 import pytest
 
-from setup_fixtures import REDACTION_MARKER, synthetic_environment
+from setup_fixtures import REDACTION_MARKER
 
 
 BACKEND = Path(__file__).resolve().parents[1]
@@ -54,7 +54,13 @@ def database(test_dsn):
 
 
 def run_check(url):
-    env = {**os.environ, **synthetic_environment(), "DATABASE_URL": url}
+    env = {
+        **os.environ,
+        "DATABASE_URL": url,
+        "MANAGEMENT_SUPABASE_USER_ID": "",
+        "SUPABASE_URL": "",
+        "SUPABASE_PUBLISHABLE_KEY": "",
+    }
     try:
         result = subprocess.run(
             [sys.executable, "-m", "app.db.check"],
@@ -70,6 +76,8 @@ def run_check(url):
         pytest.fail("Readiness diagnostics disclosed sensitive details", pytrace=False)
     if result.returncode and not output.strip():
         pytest.fail("Readiness failed without a diagnostic", pytrace=False)
+    if "Invalid configuration" in output or "Invalid or missing DATABASE_URL" in output:
+        pytest.fail("Readiness rejected a valid URL before checking the database", pytrace=False)
     return result.returncode
 
 
