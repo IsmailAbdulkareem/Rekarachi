@@ -1,4 +1,6 @@
+import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
 import Image from "next/image";
+import { Suspense } from "react";
 import ApiStatus from "./ApiStatus";
 
 export default function Home() {
@@ -9,7 +11,24 @@ export default function Home() {
           <Image src="/mark.svg" alt="" width={42} height={42} />
           ReKarachi
         </div>
-        <ApiStatus />
+        <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
+          <ApiStatus />
+          <Suspense>
+            <Show when="signed-out">
+              <SignInButton mode="modal">
+                <button type="button">Sign in</button>
+              </SignInButton>
+              <SignUpButton mode="modal">
+                <button type="button" className="border border-emerald-700">
+                  Sign up
+                </button>
+              </SignUpButton>
+            </Show>
+            <Show when="signed-in">
+              <UserButton />
+            </Show>
+          </Suspense>
+        </div>
       </header>
       <main>
         <section className="hero">
