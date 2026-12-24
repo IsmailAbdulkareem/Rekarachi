@@ -91,6 +91,10 @@ A delayed malformed response supplied by the browser test showed loading and the
 
 No horizontal overflow at 320, 375, 768 or 1366 pixels. Chrome exposed the status in the accessibility tree. Screen reader speech was not tested. Database readiness and hosted preview verification are separate.
 
+## SET-07 · Database acceptance tests
+
+See the [step specification](../07-database-tests/spec.md), [plan](../07-database-tests/plan.md), [tasks](../07-database-tests/tasks.md) and [verification evidence](../07-database-tests/tests.md). Live verification is pending a dedicated test database.
+
 ## Acceptance tests
 
 The [setup specification](spec.md) defines the acceptance criteria. Record live results separately from mocked tests. Keep credentials and private object paths out of evidence.
