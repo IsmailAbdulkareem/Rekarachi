@@ -6,11 +6,11 @@ Draft for review · Source guide pages 4–7, 9–20 and 22. Keep the existing d
 
 - Preserve frontend/app, Next.js 16.5.3 App Router, React 19.3.1, strict TypeScript, Tailwind CSS 4 and the npm lockfile. Use accessible, mobile-first screens with loading, empty, success and error states.
 - Use backend/ for FastAPI, typed settings, Pydantic contracts, domain services, migrations and pytest. Keep the public GET /health separate from database readiness. Business endpoints use /v1.
-- Only FastAPI accesses Supabase PostgreSQL, private object storage and Gemini. Use HTTPS in deployment. Allow explicit browser origins and required methods, preflight, Authorization, Content-Type and Idempotency-Key. Never publicly cache personalized responses.
+- Only FastAPI accesses Supabase PostgreSQL, private object storage and Gemini. The management sign-in flow uses the same project's Supabase Auth service. Use HTTPS in deployment. Allow explicit browser origins and required methods, preflight, Authorization, Content-Type and Idempotency-Key. Never publicly cache personalized responses.
 
 ## Identity and API
 
-Verify Clerk bearer tokens on the server, including issuer, validity, authorized origins and subject. Require exactly one valid MANAGEMENT_CLERK_USER_ID at startup. Match the verified subject only. No public management role. Resolve GET /v1/me before protected screens. POST /v1/onboarding atomically fixes user or kabari on first use. Same-role retries succeed and changes conflict.
+Verify Clerk bearer tokens on the server for resident and Kabari access, including issuer, validity, authorized origins and subject. Management uses Supabase Auth and exactly one server-configured MANAGEMENT_SUPABASE_USER_ID. Management access requires a valid session from the configured Supabase project and an exact match to that Auth user UUID. Management is sign-in only. Resolve GET /v1/me before protected screens. POST /v1/onboarding atomically fixes user or kabari on first use. Same-role retries succeed and changes conflict. See the [approved management specification](specs/09-management-auth/spec.md).
 
 Guard each record and action. Management handles report transitions. Residents see their own receipts and listings. Dealers see sanitized open listings. Only pickup participants see authorized contact. Public hotspots expose area name, center and open count only.
 
@@ -32,9 +32,9 @@ Use placeholder-only .env.example files. Keep local values out of Git and logs.
 
 | Location | Settings |
 | --- | --- |
-| Frontend public | NEXT_PUBLIC_API_BASE_URL, NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY |
+| Frontend public | NEXT_PUBLIC_API_BASE_URL, NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY, NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY |
 | Frontend server | CLERK_SECRET_KEY |
-| Backend identity and CORS | CLERK_SECRET_KEY, CLERK_ISSUER, MANAGEMENT_CLERK_USER_ID, ALLOWED_ORIGINS |
+| Backend identity and CORS | CLERK_SECRET_KEY, CLERK_ISSUER, MANAGEMENT_SUPABASE_USER_ID, SUPABASE_PUBLISHABLE_KEY, ALLOWED_ORIGINS |
 | Backend data | DATABASE_URL, SUPABASE_URL, SUPABASE_SECRET_KEY, STORAGE_BUCKET |
 | Backend AI | GEMINI_API_KEY, GEMINI_MODEL |
 
