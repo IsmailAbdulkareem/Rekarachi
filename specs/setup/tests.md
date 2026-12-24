@@ -73,7 +73,7 @@ Initial result for all rows above: Vitest collected 15 cases and all 15 failed d
 
 ### S1 browser checks for SET-06
 
-Pending implementation. Use the local test environment. Run the backend as described in SET-04 with http://localhost:3000 allowed. Set NEXT_PUBLIC_API_BASE_URL to http://localhost:8000 in frontend/.env.local and run `npm run dev` from frontend/. Open http://localhost:3000 with the Network panel visible.
+Use the local test environment. Run the backend as described in SET-04 with http://localhost:3000 allowed. Set NEXT_PUBLIC_API_BASE_URL to http://localhost:8000 in frontend/.env.local and run `npm run dev` from frontend/. Open http://localhost:3000 with the Network panel visible.
 
 1. Throttle requests and reload. Verify an accessible loading message appears before the response. Restore normal speed. Confirm GET /health returns 200 with only the expected status, no cookies or authorization, and an origin grant for the UI. Verify success is announced without moving focus.
 2. Stop the API and reload. Verify an understandable connection error replaces success, with a visible retry control. Restart the API. Tab to retry, check the focus indicator and activate it with Enter. Confirm a new request restores success without a page reload.
@@ -81,13 +81,23 @@ Pending implementation. Use the local test environment. Run the backend as descr
 4. Temporarily clear the local API base URL and restart Next.js. Confirm a configuration error and no health request. Restore the original value and restart Next.js.
 5. Repeat the success and offline flows at 375px and desktop widths. Check for clipped content, horizontal scrolling, keyboard access and status announcements in the accessibility tree.
 
+### SET-06 results
+
+All 15 mocked health tests passed. ESLint, TypeScript and the production build passed. The client uses a five-second default timeout.
+
+Chrome connected to a local production build and FastAPI on loopback ports 3016 and 8016 with synthetic backend settings. The browser received the configured CORS grant and sent no cookies or Authorization header. Stopping the API and reloading showed the offline state. After restarting the API, Tab and Enter restored the connection without reloading.
+
+A delayed malformed response supplied by the browser test showed loading and then an error. Retrying without the override restored success. The development server on port 3000 showed a configuration message with zero health requests before its API address was set. It then connected to port 8000.
+
+No horizontal overflow at 320, 375, 768 or 1366 pixels. Chrome exposed the status in the accessibility tree. Screen reader speech was not tested. Database readiness and hosted preview verification are separate.
+
 ## Acceptance tests
 
 The [setup specification](spec.md) defines the acceptance criteria. Record live results separately from mocked tests. Keep credentials and private object paths out of evidence.
 
 | ID | Test and owner | Fixture | Expected result | Actual result and evidence |
 | --- | --- | --- | --- | --- |
-| S1 | Browser connectivity and readiness · Frontend and API | Clean checkout, configured allowed origin, test database, then authorized preview | GET /health returns 200 with only status. UI reports success and handles downtime. Separate readiness probe reaches the database. | Local API and CORS checks passed in SET-04. Browser, database and preview checks pending. |
+| S1 | Browser connectivity and readiness · Frontend and API | Clean checkout, configured allowed origin, test database, then authorized preview | GET /health returns 200 with only status. UI reports success and handles downtime. Separate readiness probe reaches the database. | Local API, CORS and browser checks passed. Database, clean checkout and hosted preview checks pending. |
 | S2 | Startup validation · API | Otherwise valid settings with DATABASE_URL omitted, then blank | Startup fails before serving. Output identifies the missing setting without exposing values. | Passed in SET-03. See the isolated startup results above. |
 | S3 | Repeatable lookup seed · Database | Empty migrated test database, three reviewed centers, two fictional crews | Two runs preserve IDs and leave exactly three areas and two crews. | Untested. Database checks pending. |
 | S4 | Anonymous photo denial · Storage | Private bucket and an existing fixture confirmed by authorized access | An unsigned anonymous request is denied and returns no photo bytes. | Untested. Live storage check pending. |
