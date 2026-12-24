@@ -26,6 +26,19 @@ From backend/ with the virtual environment active, run `python -m pytest --colle
 
 These failures establish the baseline before SET-03 and SET-04. No live database, browser or deployed service was tested.
 
+## SET-03 · Configuration and startup
+
+Run from backend/ with the virtual environment active. Use synthetic values only.
+
+| Rule | Test or command | Expected and observed result |
+| --- | --- | --- |
+| S2 | test_valid_configuration and test_local_file_and_environment_precedence | Both passed. The database URL is masked in the settings representation. Environment values take precedence over the temporary .env file. |
+| S2 | test_reject_non_origins | All six invalid origin cases were rejected, including wildcard hosts and embedded credentials. |
+| S2 | test_invalid_settings_stop_startup | All 16 isolated Uvicorn cases passed. Invalid settings stopped startup with field names and no tested values or tracebacks. |
+| S1 | test_health.py | Four GET and preflight cases failed with HTTP 404. Four unlisted-origin cases passed on 404 responses without access grants. Repeat against the actual route and middleware in SET-04. |
+
+The eight new settings tests initially failed on the missing module. After implementation, `python -m compileall -q app tests` passed and `python -m pytest -q --tb=line` reported 28 passed and 4 failed (exit 1). To repeat just the SET-03 checks, run `python -m pytest -q tests/test_settings.py tests/test_startup.py`. No live database or Clerk account is required for these tests.
+
 ## Acceptance tests
 
 The [setup specification](spec.md) defines the acceptance criteria. Record live results separately from mocked tests. Keep credentials and private object paths out of evidence.
@@ -33,6 +46,6 @@ The [setup specification](spec.md) defines the acceptance criteria. Record live 
 | ID | Test and owner | Fixture | Expected result | Actual result and evidence |
 | --- | --- | --- | --- | --- |
 | S1 | Browser connectivity and readiness · Frontend and API | Clean checkout, configured allowed origin, test database, then authorized preview | GET /health returns 200 with only status. UI reports success and handles downtime. Separate readiness probe reaches the database. | SET-02 API tests failing. Browser, database and preview checks pending. |
-| S2 | Startup validation · API | Otherwise valid settings with DATABASE_URL omitted, then blank | Startup fails before serving. Output identifies the missing setting without exposing values. | SET-02 startup tests failing before validation. |
+| S2 | Startup validation · API | Otherwise valid settings with DATABASE_URL omitted, then blank | Startup fails before serving. Output identifies the missing setting without exposing values. | Passed in SET-03. See the isolated startup results above. |
 | S3 | Repeatable lookup seed · Database | Empty migrated test database, three reviewed centers, two fictional crews | Two runs preserve IDs and leave exactly three areas and two crews. | Untested. Database checks pending. |
 | S4 | Anonymous photo denial · Storage | Private bucket and an existing fixture confirmed by authorized access | An unsigned anonymous request is denied and returns no photo bytes. | Untested. Live storage check pending. |
