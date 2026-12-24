@@ -2,7 +2,7 @@
 
 Approved. Follow the [plan](plan.md) and [approved requirements](spec.md). Work in order, one approved task at a time. Record results after each task and wait for approval to continue.
 
-SET-01 through SET-06 completed. See [verification results](tests.md). [SET-07](../07-database-tests/tasks.md) tests are written and live verification is pending. SET-08 through SET-14 remain open.
+SET-01 through SET-06 completed. See [verification results](tests.md). [SET-07](../07-database-tests/tasks.md) tests and the [SET-08](../08-database-readiness/tasks.md) readiness command are implemented. Live database verification is pending for both. SET-09 through SET-14 remain open.
 
 | ID | Rules | Depends on | Owner and instructions | Done when |
 | --- | --- | --- | --- | --- |
