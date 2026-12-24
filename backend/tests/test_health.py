@@ -62,7 +62,7 @@ def test_allowed_preflight():
     assert response.is_success
     assert response.headers["access-control-allow-origin"] == LOCAL_ORIGIN
     methods = response.headers["access-control-allow-methods"].split(",")
-    assert "GET" in {method.strip() for method in methods}
+    assert {method.strip() for method in methods} == {"GET"}
     headers = response.headers["access-control-allow-headers"].lower().split(",")
     assert {"authorization", "content-type", "idempotency-key"} <= {
         header.strip() for header in headers
@@ -74,3 +74,9 @@ def test_allowed_preflight():
 def test_unlisted_origin_gets_no_browser_grant(method, origin):
     response = asyncio.run(request_health(method, origin))
     assert "access-control-allow-origin" not in response.headers
+    if method == "OPTIONS":
+        assert response.status_code == 400
+    else:
+        # The resource is public. CORS controls browser access to its response.
+        assert response.status_code == 200
+        assert response.json() == {"status": "ok"}
