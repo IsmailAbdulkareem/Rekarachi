@@ -2,7 +2,7 @@
 
 Approved. Follow the [plan](plan.md) and [approved requirements](spec.md). Work in order, one approved task at a time. Record results after each task and wait for approval to continue.
 
-SET-01 through SET-05 completed. See [verification results](tests.md). SET-06 through SET-14 remain open.
+SET-01 through SET-06 completed. See [verification results](tests.md). SET-07 through SET-14 remain open.
 
 | ID | Rules | Depends on | Owner and instructions | Done when |
 | --- | --- | --- | --- | --- |
