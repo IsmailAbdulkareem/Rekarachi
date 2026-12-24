@@ -1,0 +1,1 @@
+ @ AGENTS.MD, @ TECH-REQUIREMENTS.MD, @ CLIENT-BRIEF.MD, @ specs/<feature>/spec.md, @ specs/<feature>/plan.md, @ specs/<feature>/tasks.md
