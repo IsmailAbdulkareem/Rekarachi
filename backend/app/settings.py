@@ -41,6 +41,8 @@ class Settings(DatabaseSettings):
     supabase_url: HttpUrl
     supabase_publishable_key: SecretStr
     allowed_origins: Json[list[str]]
+    gemini_api_key: SecretStr | None = None
+    gemini_model: str = "gemini-flash-lite-latest"
 
     @field_validator("supabase_url")
     @classmethod

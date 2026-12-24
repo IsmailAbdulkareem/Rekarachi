@@ -1,5 +1,6 @@
 import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
 import Image from "next/image";
+import Link from "next/link";
 import { Suspense } from "react";
 import ApiStatus from "./ApiStatus";
 
@@ -13,6 +14,7 @@ export default function Home() {
         </div>
         <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
           <ApiStatus />
+          <Link href="/management" className="text-sm font-semibold">Management</Link>
           <Suspense>
             <Show when="signed-out">
               <SignInButton mode="modal">
@@ -44,11 +46,15 @@ export default function Home() {
             <p className="summary">
               Report waste on your street or find a local buyer for your household scrap.
             </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link className="primary" href="/login">Get started</Link>
+              <Link className="secondary" href="/hotspots">View waste hotspots</Link>
+            </div>
           </div>
           <Image className="scene" src="/karachi.svg" alt="" width={720} height={500} loading="eager" />
         </section>
         <section className="services" aria-labelledby="services-heading">
-          <h2 id="services-heading">Coming soon</h2>
+          <h2 id="services-heading">What do you need?</h2>
           <div className="cards">
             <article>
               <div className="symbol">
@@ -59,7 +65,7 @@ export default function Home() {
                 </svg>
               </div>
               <div>
-                <h3>Report garbage</h3>
+                <h3><Link href="/report">Report garbage</Link></h3>
                 <p>Share a photo and location, then follow the cleanup from start to finish.</p>
               </div>
             </article>
@@ -70,7 +76,7 @@ export default function Home() {
                 </svg>
               </div>
               <div>
-                <h3>Sell scrap</h3>
+                <h3><Link href="/sell">Sell scrap</Link></h3>
                 <p>Compare offers per kilogram from local kabaris and choose your buyer.</p>
               </div>
             </article>
