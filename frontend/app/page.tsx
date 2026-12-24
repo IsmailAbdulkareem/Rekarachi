@@ -1,68 +1,62 @@
 import Image from "next/image";
+import ApiStatus from "./ApiStatus";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="shell">
+      <header>
+        <div className="brand">
+          <Image src="/mark.svg" alt="" width={42} height={42} />
+          ReKarachi
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+        <ApiStatus />
+      </header>
+      <main>
+        <section className="hero">
+          <div className="intro">
+            <p className="location">
+              <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24">
+                <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="2.6" />
+              </svg>
+              Karachi, Pakistan
+            </p>
+            <h1>Clean Karachi.<br /><span>Earn from waste.</span></h1>
+            <p className="summary">
+              Report waste on your street or find a local buyer for your household scrap.
+            </p>
+          </div>
+          <Image className="scene" src="/karachi.svg" alt="" width={720} height={500} loading="eager" />
+        </section>
+        <section className="services" aria-labelledby="services-heading">
+          <h2 id="services-heading">Coming soon</h2>
+          <div className="cards">
+            <article>
+              <div className="symbol">
+                <svg aria-hidden="true" viewBox="0 0 32 32">
+                  <path d="M3 11q0-2 2-2h5l2-4h8l2 4h5q2 0 2 2v14q0 2-2 2H5q-2 0-2-2Z" />
+                  <circle cx="16" cy="18" r="5.5" />
+                  <path d="M24 13h1" />
+                </svg>
+              </div>
+              <div>
+                <h3>Report garbage</h3>
+                <p>Share a photo and location, then follow the cleanup from start to finish.</p>
+              </div>
+            </article>
+            <article>
+              <div className="symbol">
+                <svg aria-hidden="true" viewBox="0 0 32 32">
+                  <path d="m3 9 13-6 13 6v14l-13 6-13-6Zm0 0 13 6 13-6M16 15v14M10 6l13 6v6" />
+                </svg>
+              </div>
+              <div>
+                <h3>Sell scrap</h3>
+                <p>Compare offers per kilogram from local kabaris and choose your buyer.</p>
+              </div>
+            </article>
+          </div>
+        </section>
       </main>
     </div>
   );
