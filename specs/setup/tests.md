@@ -39,13 +39,30 @@ Run from backend/ with the virtual environment active. Use synthetic values only
 
 The eight new settings tests initially failed on the missing module. After implementation, `python -m compileall -q app tests` passed and `python -m pytest -q --tb=line` reported 28 passed and 4 failed (exit 1). To repeat just the SET-03 checks, run `python -m pytest -q tests/test_settings.py tests/test_startup.py`. No live database or Clerk account is required for these tests.
 
+## SET-04 · API health and CORS
+
+From backend/ with the virtual environment active, run `python -m pytest -q`. All 32 tests passed, including 16 isolated startup tests, eight settings tests and eight health tests. Compilation with `python -m compileall -q app tests` passed.
+
+Before implementation, all eight health cases failed after strengthening the checks to exclude 404 responses and require only GET in the preflight method list. After implementation, the tests verified that startup and health used no patched psycopg connection methods.
+
+Six real HTTP requests to a temporary loopback Uvicorn server with synthetic configuration also passed. The server was stopped after verification.
+
+| Request | Observed result |
+| --- | --- |
+| GET /health with no origin, configured origin and unlisted origin | All three returned 200 and exactly `{"status":"ok"}`. Only the configured origin received an access grant. |
+| GET preflight from configured origin | 200 with the configured origin echoed |
+| GET preflight from unlisted origin | 400 without an origin grant |
+| POST preflight from configured origin | 400 |
+
+To check manually, supply valid settings in backend/.env, start `python -m uvicorn app.main:app --port 8000` from backend/ and request http://localhost:8000/health. Repeat with an Origin header matching ALLOWED_ORIGINS and inspect Access-Control-Allow-Origin. Stop the server with Ctrl+C.
+
 ## Acceptance tests
 
 The [setup specification](spec.md) defines the acceptance criteria. Record live results separately from mocked tests. Keep credentials and private object paths out of evidence.
 
 | ID | Test and owner | Fixture | Expected result | Actual result and evidence |
 | --- | --- | --- | --- | --- |
-| S1 | Browser connectivity and readiness · Frontend and API | Clean checkout, configured allowed origin, test database, then authorized preview | GET /health returns 200 with only status. UI reports success and handles downtime. Separate readiness probe reaches the database. | SET-02 API tests failing. Browser, database and preview checks pending. |
+| S1 | Browser connectivity and readiness · Frontend and API | Clean checkout, configured allowed origin, test database, then authorized preview | GET /health returns 200 with only status. UI reports success and handles downtime. Separate readiness probe reaches the database. | Local API and CORS checks passed in SET-04. Browser, database and preview checks pending. |
 | S2 | Startup validation · API | Otherwise valid settings with DATABASE_URL omitted, then blank | Startup fails before serving. Output identifies the missing setting without exposing values. | Passed in SET-03. See the isolated startup results above. |
 | S3 | Repeatable lookup seed · Database | Empty migrated test database, three reviewed centers, two fictional crews | Two runs preserve IDs and leave exactly three areas and two crews. | Untested. Database checks pending. |
 | S4 | Anonymous photo denial · Storage | Private bucket and an existing fixture confirmed by authorized access | An unsigned anonymous request is denied and returns no photo bytes. | Untested. Live storage check pending. |
