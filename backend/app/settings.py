@@ -12,7 +12,7 @@ from pydantic import (
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
-class Settings(BaseSettings):
+class DatabaseSettings(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
@@ -22,8 +22,6 @@ class Settings(BaseSettings):
     )
 
     database_url: SecretStr
-    management_clerk_user_id: str = Field(pattern=r"^user_[A-Za-z0-9]+$", repr=False)
-    allowed_origins: Json[list[str]]
 
     @field_validator("database_url")
     @classmethod
@@ -33,6 +31,11 @@ class Settings(BaseSettings):
             raise ValueError("Expected a PostgreSQL URL")
         PostgresDsn(raw)
         return value
+
+
+class Settings(DatabaseSettings):
+    management_clerk_user_id: str = Field(pattern=r"^user_[A-Za-z0-9]+$", repr=False)
+    allowed_origins: Json[list[str]]
 
     @field_validator("allowed_origins")
     @classmethod
