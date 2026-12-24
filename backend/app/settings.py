@@ -1,7 +1,8 @@
 """Required startup settings. Network readiness is checked separately."""
 
+from uuid import UUID
+
 from pydantic import (
-    Field,
     HttpUrl,
     Json,
     PostgresDsn,
@@ -12,7 +13,7 @@ from pydantic import (
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
-class Settings(BaseSettings):
+class DatabaseSettings(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
@@ -22,8 +23,6 @@ class Settings(BaseSettings):
     )
 
     database_url: SecretStr
-    management_clerk_user_id: str = Field(pattern=r"^user_[A-Za-z0-9]+$", repr=False)
-    allowed_origins: Json[list[str]]
 
     @field_validator("database_url")
     @classmethod
@@ -32,6 +31,36 @@ class Settings(BaseSettings):
         if not raw.startswith(("postgresql://", "postgres://")):
             raise ValueError("Expected a PostgreSQL URL")
         PostgresDsn(raw)
+        return value
+
+
+class Settings(DatabaseSettings):
+    management_supabase_user_id: UUID
+    supabase_url: HttpUrl
+    supabase_publishable_key: SecretStr
+    allowed_origins: Json[list[str]]
+
+    @field_validator("supabase_url")
+    @classmethod
+    def validate_supabase_url(cls, url: HttpUrl) -> HttpUrl:
+        if (
+            "*" in (url.host or "")
+            or url.username is not None
+            or url.password is not None
+            or url.path not in ("", "/")
+            or url.query is not None
+            or url.fragment is not None
+        ):
+            raise ValueError("Expected the Supabase project origin")
+        if url.scheme != "https" and url.host not in ("localhost", "127.0.0.1", "[::1]"):
+            raise ValueError("Supabase project origin must use HTTPS")
+        return url
+
+    @field_validator("supabase_publishable_key")
+    @classmethod
+    def validate_supabase_publishable_key(cls, value: SecretStr) -> SecretStr:
+        if not value.get_secret_value().strip():
+            raise ValueError("Supabase publishable key is required")
         return value
 
     @field_validator("allowed_origins")
