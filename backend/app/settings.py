@@ -35,6 +35,8 @@ class DatabaseSettings(BaseSettings):
 
 
 class Settings(DatabaseSettings):
+    clerk_secret_key: SecretStr | None = None
+    clerk_issuer: str = ""
     management_supabase_user_id: UUID
     supabase_url: HttpUrl
     supabase_publishable_key: SecretStr

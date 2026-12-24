@@ -2,7 +2,7 @@
 
 Approved. Follow the [implementation plan](plan.md) and [acceptance criteria](spec.md).
 
-MGTA-01 is complete on `feature/09-mgta-01-acceptance-tests`. MGTA-02 is complete on `feature/09-mgta-02-settings`. See the [test results](tests.md) and [settings task documents](mgta-02/spec.md). MGTA-03 through MGTA-05 remain open.
+MGTA-01 through MGTA-03 are complete. See the [test results](tests.md), [settings](mgta-02/spec.md) and [authorization](mgta-03/spec.md). MGTA-04 and MGTA-05 remain open.
 
 | ID | Requirements | Depends on | Work | Done when |
 | --- | --- | --- | --- | --- |

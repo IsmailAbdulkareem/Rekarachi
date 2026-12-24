@@ -1,5 +1,9 @@
 # Management authentication acceptance evidence
 
+## MGTA-03 results
+
+53 tests passed across management, startup, settings and health. The 17 management tests used synthetic provider responses. The configured UUID parsed successfully and the live Supabase Auth settings endpoint returned 200. A real manager sign-in is still required to confirm account ownership.
+
 Run `python -m pytest -q tests/test_management_auth.py --tb=line` from backend/ using the virtual environment. Synthetic provider replies exercise the real HTTP and authorization paths without asking either provider to verify a test token.
 
 | Requirement | Automated check | Fixture and expected result |
