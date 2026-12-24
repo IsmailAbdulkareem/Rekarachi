@@ -8,7 +8,13 @@ import sys
 
 import pytest
 
-from setup_fixtures import LOCAL_ORIGIN, MANAGER_ID, REDACTION_MARKER, synthetic_environment
+from setup_fixtures import (
+    LOCAL_ORIGIN,
+    MANAGER_ID,
+    REDACTION_MARKER,
+    SUPABASE_PUBLISHABLE_KEY,
+    synthetic_environment,
+)
 
 
 @pytest.mark.parametrize(
@@ -19,11 +25,15 @@ from setup_fixtures import LOCAL_ORIGIN, MANAGER_ID, REDACTION_MARKER, synthetic
         ("DATABASE_URL", "   "),
         ("DATABASE_URL", f"https://example.invalid/{REDACTION_MARKER}"),
         ("DATABASE_URL", f"postgresql://localhost:bad-port/{REDACTION_MARKER}"),
-        ("MANAGEMENT_CLERK_USER_ID", None),
-        ("MANAGEMENT_CLERK_USER_ID", " "),
-        ("MANAGEMENT_CLERK_USER_ID", "*"),
-        ("MANAGEMENT_CLERK_USER_ID", f"{MANAGER_ID},user_second"),
-        ("MANAGEMENT_CLERK_USER_ID", REDACTION_MARKER),
+        ("MANAGEMENT_SUPABASE_USER_ID", None),
+        ("MANAGEMENT_SUPABASE_USER_ID", " "),
+        ("MANAGEMENT_SUPABASE_USER_ID", "*"),
+        ("MANAGEMENT_SUPABASE_USER_ID", f"{MANAGER_ID},{MANAGER_ID}"),
+        ("MANAGEMENT_SUPABASE_USER_ID", REDACTION_MARKER),
+        ("SUPABASE_URL", None),
+        ("SUPABASE_URL", f"https://{REDACTION_MARKER}@management.example.invalid"),
+        ("SUPABASE_PUBLISHABLE_KEY", None),
+        ("SUPABASE_PUBLISHABLE_KEY", " "),
         ("ALLOWED_ORIGINS", None),
         ("ALLOWED_ORIGINS", ""),
         ("ALLOWED_ORIGINS", "[]"),
@@ -34,7 +44,9 @@ from setup_fixtures import LOCAL_ORIGIN, MANAGER_ID, REDACTION_MARKER, synthetic
     ids=[
         "db-missing", "db-empty", "db-spaces", "db-scheme", "db-port",
         "manager-missing", "manager-blank", "manager-wildcard", "manager-list",
-        "manager-malformed", "origins-missing", "origins-empty", "origins-none",
+        "manager-malformed", "supabase-url-missing", "supabase-url-credentials",
+        "supabase-key-missing", "supabase-key-blank",
+        "origins-missing", "origins-empty", "origins-none",
         "origins-wildcard", "origins-path", "origins-invalid-json",
     ],
 )
@@ -64,7 +76,10 @@ def test_invalid_settings_stop_startup(tmp_path, field, value):
     assert result.returncode != 0
     if "No module named 'app'" in output or 'Could not import module "app.main"' in output:
         pytest.fail("Missing app.main entry point prevented startup validation")
-    if any(token in output for token in (REDACTION_MARKER, MANAGER_ID, LOCAL_ORIGIN)):
+    if any(
+        token in output
+        for token in (REDACTION_MARKER, MANAGER_ID, LOCAL_ORIGIN, SUPABASE_PUBLISHABLE_KEY)
+    ):
         pytest.fail("Configuration values appeared in startup diagnostics")
     if field not in output:
         pytest.fail(f"Startup did not identify {field}")
