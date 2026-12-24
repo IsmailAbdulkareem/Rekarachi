@@ -62,7 +62,7 @@ def test_allowed_preflight():
     assert response.is_success
     assert response.headers["access-control-allow-origin"] == LOCAL_ORIGIN
     methods = response.headers["access-control-allow-methods"].split(",")
-    assert {method.strip() for method in methods} == {"GET"}
+    assert {method.strip() for method in methods} == {"GET", "POST"}
     headers = response.headers["access-control-allow-headers"].lower().split(",")
     assert {"authorization", "content-type", "idempotency-key"} <= {
         header.strip() for header in headers
