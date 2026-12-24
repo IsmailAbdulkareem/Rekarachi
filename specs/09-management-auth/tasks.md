@@ -1,6 +1,8 @@
 # Management authentication tasks
 
-Proposed for approval. Follow the [implementation plan](plan.md) and [acceptance criteria](spec.md).
+Approved. Follow the [implementation plan](plan.md) and [acceptance criteria](spec.md).
+
+MGTA-01 is complete on `feature/09-mgta-01-acceptance-tests`. See the [initial test results](tests.md). MGTA-02 through MGTA-05 remain open.
 
 | ID | Requirements | Depends on | Work | Done when |
 | --- | --- | --- | --- | --- |

@@ -1,6 +1,6 @@
 # Management authentication implementation plan
 
-Proposed for approval on `feature/09-management-auth`. Follow the [approved specification](spec.md).
+Approved on `feature/09-management-auth`. Follow the [approved specification](spec.md).
 
 ## Frontend
 
@@ -16,7 +16,7 @@ For the management flow, a verified manager receives HTTP 200 and `{"role":"mana
 
 ## Dependencies and configuration
 
-Propose adding `@supabase/supabase-js` and `@supabase/ssr` to the frontend and the official Clerk Python SDK for server-side Clerk verification if it remains absent. Reuse HTTPX and pytest on the backend. Pin compatible versions after dependency approval. Use the same Supabase Auth project in both environment templates. Keep SUPABASE_SECRET_KEY and DATABASE_URL server-side. The designated manager is created or invited through Supabase Auth after the account email is provided and the project is confirmed.
+Use the approved `@supabase/supabase-js` and `@supabase/ssr` packages on the frontend and the official Clerk Python SDK for server-side Clerk verification if absent. Reuse HTTPX and pytest on the backend. Pin compatible versions when installing. Use the same Supabase Auth project in both environment templates. Keep SUPABASE_SECRET_KEY and DATABASE_URL server-side. Create or invite the designated manager after receiving the account email and confirming the project.
 
 ## Verification
 
