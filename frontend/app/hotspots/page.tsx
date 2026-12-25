@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { Brand } from "../../components/AppShell";
 import { Empty, ErrorText, Loading } from "../../components/ui";
 import { request, useLoad } from "../../lib/api";
@@ -15,7 +14,7 @@ export default function Hotspots() {
   const { data, error, loading, reload } = useLoad<Hotspot[]>(publicApi, "/hotspots");
   return (
     <div className="shell">
-      <header><Brand /><Link className="secondary" href="/report">Report garbage</Link></header>
+      <header><Brand /></header>
       <main>
         <h1 className="page-title">Waste hotspots</h1>
         <div className="grid gap-4">

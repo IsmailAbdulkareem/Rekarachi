@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import ApiStatus from "./ApiStatus";
+import RoleHome from "./RoleHome";
 
 export default function Home() {
   return (
@@ -14,7 +15,6 @@ export default function Home() {
         </div>
         <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
           <ApiStatus />
-          <Link href="/management" className="text-sm font-semibold">Management</Link>
           <Suspense>
             <Show when="signed-out">
               <SignInButton mode="modal">
@@ -48,14 +48,13 @@ export default function Home() {
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link className="primary" href="/login">Get started</Link>
-              <Link className="secondary" href="/hotspots">View waste hotspots</Link>
             </div>
           </div>
           <Image className="scene" src="/karachi.svg" alt="" width={720} height={500} loading="eager" />
         </section>
         <section className="services" aria-labelledby="services-heading">
           <h2 id="services-heading">What do you need?</h2>
-          <div className="cards">
+          <RoleHome><div className="cards">
             <article>
               <div className="symbol">
                 <svg aria-hidden="true" viewBox="0 0 32 32">
@@ -80,7 +79,7 @@ export default function Home() {
                 <p>Compare offers per kilogram from local kabaris and choose your buyer.</p>
               </div>
             </article>
-          </div>
+          </div></RoleHome>
         </section>
       </main>
     </div>

@@ -11,7 +11,7 @@ import { ErrorText, Loading } from "./ui";
 type Role = "user" | "kabari";
 const HOME = { user: "/home", kabari: "/kabari" };
 const LINKS: Record<Role, [string, string][]> = {
-  user: [["/home", "Home"], ["/report", "Report garbage"], ["/my-reports", "My reports"], ["/sell", "Sell scrap"], ["/my-listings", "My listings"], ["/hotspots", "Hotspots"]],
+  user: [["/home", "Home"], ["/report", "Report garbage"], ["/my-reports", "My reports"], ["/sell", "Sell scrap"], ["/my-listings", "My listings"]],
   kabari: [["/kabari", "Open listings"], ["/kabari/pickups", "My pickups"], ["/hotspots", "Hotspots"]],
 };
 

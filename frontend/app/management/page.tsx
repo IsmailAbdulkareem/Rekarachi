@@ -1,6 +1,7 @@
 "use client";
 
 import type { AuthChangeEvent, Session } from "@supabase/supabase-js";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Brand } from "../../components/AppShell";
 import { ErrorText, Loading } from "../../components/ui";
@@ -45,7 +46,12 @@ export default function Management() {
 
 function Gate({ signOut }: { signOut: () => void }) {
   const me = useLoad<{ role: string }>(checkRole, "/me");
-  if (me.data?.role === "management") return <Dashboard />;
+  if (me.data?.role === "management") return (
+    <>
+      <div className="mb-5"><Link className="secondary" href="/hotspots">View hotspots</Link></div>
+      <Dashboard />
+    </>
+  );
   if (me.loading) return <Loading />;
   return (
     <div className="panel grid gap-4">

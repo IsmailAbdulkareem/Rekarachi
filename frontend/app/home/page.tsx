@@ -6,7 +6,6 @@ const links = [
   ["/sell", "Sell scrap", "Get offers per kilogram from local kabaris."],
   ["/my-reports", "My reports", "Follow the cleanups you asked for."],
   ["/my-listings", "My listings", "Compare offers and confirm pickups."],
-  ["/hotspots", "Hotspots", "See which areas have the most open reports."],
 ];
 
 export default function Home() {
